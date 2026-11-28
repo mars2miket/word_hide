@@ -34,9 +34,13 @@
       importInput.addEventListener('change', onImport);
     }
 
-    // Bootstrap: ensure at least one list exists on first load
+    // Bootstrap: ensure at least one list exists on first load (skip while cloud hydration is pending)
     var st = window.getState();
     var savedActiveList = window.storage.get('activeList', null);
+    if (document.documentElement.classList.contains('cloud-loading')) {
+      // Cloud hydration will populate lists and restore __bootActiveList
+    } else
+
     if (Object.keys(st.lists || {}).length === 0) {
       var defaultIdentifier = '__DEFAULT_LIST__';
       var seeded = {};
