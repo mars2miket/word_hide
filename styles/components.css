@@ -229,10 +229,7 @@ input:focus {
   box-shadow: 0 3px 10px var(--accent-glow);
 }
 .pb-btn.play-pause svg { width: 20px; height: 20px; fill: #fff; stroke: none; }
-.pb-btn.play-pause:hover {
-  background: linear-gradient(135deg, var(--accent-light), var(--accent-mid) 60%, var(--accent-deep));
-  transform: translateY(-1px);
-}
+.pb-btn.play-pause:hover { transform: translateY(-1px); }
 
 .pb-btn.play-pause .icon-pause { display: none; }
 .pb-btn.play-pause .icon-play  { display: block; }
@@ -596,6 +593,14 @@ input:focus {
   line-height: 1.6;
   color: var(--text-muted);
   margin-bottom: 12px;
+}
+#privacy-workspace ul {
+  list-style-type: disc;
+  padding-left: 1.5rem;
+  margin-bottom: 1rem;
+}
+#privacy-workspace li {
+  margin-bottom: 0.5rem;
 }
 #privacy-workspace a {
   color: var(--focus-ring);
@@ -974,11 +979,12 @@ input:focus {
   border: 1px solid var(--control-border);
   background: var(--control-bg);
   color: var(--text-primary);
-  transition: background var(--dur-fast), border-color var(--dur-fast);
+  transition: background var(--dur-fast), border-color var(--dur-fast), color var(--dur-fast);
 }
 .modal-btn:hover {
   background: var(--bg-surface-2);
-  border-color: var(--text-muted);
+  border-color: #6366F1;
+  color: #6366F1;
 }
 .modal-btn.confirm {
   background: linear-gradient(135deg, var(--accent-light), var(--accent-mid) 60%, var(--accent-deep));
@@ -987,11 +993,16 @@ input:focus {
 }
 .modal-btn.confirm:hover {
   transform: translateY(-1px);
+  opacity: 0.8;
 }
 .modal-btn:disabled { opacity: 0.5; cursor: not-allowed; }
 .modal-input {
   border: 1px solid var(--border-color);
   margin: 4px 0 14px;
+}
+
+#confirm-modal {
+  z-index: calc(var(--z-modal) + 1);
 }
 
 /* Launcher + contact form */
@@ -1242,70 +1253,6 @@ input:focus {
 }
 
 /* ==========================================================================
-   ANALYTICS DASHBOARD
-   ========================================================================== */
-#analytics-workspace {
-  width: 100%;
-  margin-top: 1.5rem;
-  box-sizing: border-box;
-  overflow: auto;
-}
-
-.analytics-summary-grid {
-  display: flex;
-  gap: 1rem;
-  margin-bottom: 1rem;
-  flex-wrap: wrap;
-}
-
-.stat-card {
-  flex: 1;
-  min-width: 200px;
-  background-color: var(--bg-surface-2);
-  border: 1px solid var(--border-color);
-  border-radius: 8px;
-  padding: 1.25rem;
-  box-sizing: border-box;
-}
-.stat-card h3 {
-  margin: 0 0 0.5rem;
-  font-size: 0.9rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  opacity: 0.8;
-}
-.stat-number {
-  margin: 0;
-  font-size: 2.25rem;
-  font-weight: 700;
-  color: var(--accent-light);
-}
-
-.trouble-list-card { width: 100%; }
-.trouble-list-card ul {
-  list-style: none;
-  padding: 0;
-  margin: 0.5rem 0 0;
-}
-.trouble-list-card li {
-  display: flex;
-  justify-content: space-between;
-  padding: 0.75rem 0.5rem;
-  border-bottom: 1px solid var(--border-color);
-}
-.trouble-list-card li:last-child { border-bottom: none; }
-.missed-word-text { font-family: monospace; font-size: 0.95rem; }
-.missed-count { font-size: 0.85rem; color: var(--state-incorrect); font-weight: 600; }
-
-.empty-state,
-.success-message {
-  text-align: center;
-  padding: 2rem;
-  opacity: 0.7;
-  font-style: italic;
-}
-
-/* ==========================================================================
    ANIMATIONS
    ========================================================================== */
 @keyframes fade-up {
@@ -1366,29 +1313,23 @@ input:focus {
 
 /* Modal Role Buttons */
 .role-opt {
-  display: flex; align-items: center; gap: 12px; padding: 12px; 
-  border: 2px solid var(--border-color, #333); background: transparent; 
-  border-radius: 8px; cursor: pointer; color: var(--text-primary, #fff); 
-  width: 100%; font-size: 16px; transition: border-color 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border: 2px solid var(--border-color, #333);
+  background: transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  color: var(--text-primary, #fff);
+  width: 100%;
+  font-size: 16px;
+  transition: border-color 0.2s;
 }
 
 .role-opt:hover, .role-opt.active {
   border-color: #6366F1;
   color: #6366F1;
-}
-
-.modal-btn:hover {
-  border-color: #6366F1;
-  color: #6366F1;
-}
-
-/* Optional: If you have a 'confirm' or primary button that should stay filled */
-.modal-btn.confirm:hover {
-  opacity: 0.8; /* or slightly darken the background */
-}
-
-#confirm-modal {
-  z-index: calc(var(--z-modal) + 1);
 }
 
 /* ==========================================================================
@@ -1544,12 +1485,142 @@ input:focus {
   margin-bottom: 0;
 }
 
-#privacy-workspace ul {
-  list-style-type: disc;
-  padding-left: 1.5rem;
-  margin-bottom: 1rem;
+.ai-lang-note {
+  font-size: 12px;
+  font-style: italic;
+  color: var(--text-muted);
+  margin: 0 0 8px;
 }
 
-#privacy-workspace li {
-  margin-bottom: 0.5rem;
+/* ==========================================================================
+   ANALYTICS DASHBOARD (analytics.js)
+   ========================================================================== */
+#analytics-workspace {
+  width: 100%;
+  margin-top: 1.5rem;
+  box-sizing: border-box;
+  overflow: auto;
 }
+
+.analytics-title {
+  margin: 0 0 1rem;
+  font-size: 1.35rem;
+}
+
+.analytics-sub {
+  margin: 1.5rem 0 0.75rem;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+.analytics-kpi-grid {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.analytics-card {
+  flex: 1;
+  min-width: 180px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  background-color: var(--bg-surface-2);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 1.25rem;
+  box-sizing: border-box;
+}
+
+.analytics-val {
+  font-size: 2.1rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--accent-light);
+}
+
+.analytics-lbl {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+.analytics-missed-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.25rem;
+  background-color: var(--bg-surface-2);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.analytics-missed-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.analytics-missed-item:last-child {
+  border-bottom: none;
+}
+
+.analytics-term {
+  font-family: monospace;
+  font-size: 0.95rem;
+}
+
+.analytics-badge {
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  color: var(--state-incorrect);
+  background: var(--state-incorrect-soft);
+}
+
+.analytics-empty {
+  padding: 1.25rem;
+  text-align: center;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.analytics-ai-card {
+  margin-top: 1.25rem;
+}
+
+/* Privacy consent modal: full policy in a scrollable area */
+.consent-policy-scroll {
+  max-height: 45vh;
+  overflow-y: auto;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin: 0 0 16px;
+  font-size: 13px;
+  line-height: 1.55;
+  text-align: left;
+}
+.consent-policy-scroll h1 { font-size: 16px; margin: 0 0 8px; }
+.consent-policy-scroll h2 { font-size: 14px; margin: 14px 0 6px; }
+
+/* Privacy consent modal only: wider card, smaller policy text */
+#privacy-consent-modal .modal-card {
+  max-width: 720px;
+  width: 92vw;
+}
+#privacy-consent-modal .consent-policy-scroll {
+  font-size: 12px;
+  line-height: 1.5;
+  max-height: 55vh;
+}
+#privacy-consent-modal .consent-policy-scroll h1 { font-size: 14px; }
+#privacy-consent-modal .consent-policy-scroll h2 { font-size: 12.5px; }
