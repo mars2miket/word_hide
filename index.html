@@ -487,6 +487,19 @@
 
   </div><!-- end app-shell -->
 
+  <!-- Privacy Consent Gate modal (Step 3) -->
+  <div id="privacy-consent-modal" class="modal-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="privacy-consent-title">
+    <div class="modal-card">
+      <h2 id="privacy-consent-title" data-i18n="privacyConsentTitle">Privacy Policy</h2>
+      <p data-i18n="privacyConsentBody">Cloud sync and AI feedback need your acceptance of the current Privacy Policy (Version 2026-12). Your decks, notes, and test results stay on this device until you agree.</p>
+      <p><a href="#" id="privacy-consent-read" data-i18n="privacyPolicyLink">Privacy Policy</a></p>
+      <div class="modal-actions">
+        <button id="privacy-consent-agree" class="mgmt-btn" type="button" data-i18n="privacyConsentAgree">I Agree</button>
+        <button id="privacy-consent-later" class="mgmt-btn" type="button" data-i18n="privacyConsentLater">Not Now</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Scripts -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="js/supabase-client.js"></script>
@@ -497,6 +510,7 @@
   <script src="js/locales/fr.js"></script>
   <script src="js/i18n.js"></script>
   <script src="js/modal.js"></script>
+  <script src="js/consent.js"></script>
   <script src="js/cloud-sync.js"></script>
   <script src="js/nav.js"></script>
   <script src="js/onboarding.js"></script>
