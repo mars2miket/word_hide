@@ -1,0 +1,278 @@
+API Vocab,Term,Definition
+API Vocab,Request Lifecycle,"The full path of an API call: client sends request → API gateway/auth checks → business logic → response. Understanding this flow ties together authentication, validation, rate limiting, and error handling."
+API Vocab,Idempotency + Retry,"Idempotency means repeating the same request has the same effect as doing it once. It becomes critical when combined with retries after timeouts or network failures, so the client can safely resend without creating duplicates."
+API Vocab,Idempotency-Key,"A client-generated unique key sent with a request (especially POST). The server uses it to recognize retries of the same operation. Works together with idempotency and timeout handling."
+API Vocab,Authentication vs Authorization,"Authentication answers 'who are you?' (API key, OAuth token, mTLS). Authorization answers 'what are you allowed to do?' (scopes, RBAC). You need both; one without the other is incomplete security."
+API Vocab,Bearer Token + TLS,"A bearer token proves access rights but can be used by anyone who holds it. That is why it must only travel over TLS — encryption protects the token in transit."
+API Vocab,Rate Limiting + 429,"Rate limiting caps how many requests a caller can make. When exceeded, the API returns HTTP 429 Too Many Requests. Clients should slow down and respect any Retry-After header."
+API Vocab,Webhook + Signature,"A webhook is an HTTP POST the server sends to a client-registered URL when an event happens. A webhook signature (usually HMAC) lets the receiver verify the payload is authentic and untampered."
+API Vocab,Synchronous vs Asynchronous,"Synchronous: caller waits for the response. Asynchronous: caller gets an immediate acknowledgment and later receives the result via polling or webhook. Batch validation often uses the async pattern."
+API Vocab,Status Code Families,"1xx = informational, 2xx = success, 3xx = redirect, 4xx = client error, 5xx = server error. Reading the family quickly tells you where the problem sits before looking at the specific code."
+API Vocab,API Gateway,"The front door that receives all API traffic. It usually handles authentication, rate limiting, routing, and basic logging before the request reaches the actual service — centralizing cross-cutting concerns."
+API Vocab,Correlation ID / Trace ID,"A correlation ID groups related requests across a business process. A trace ID follows one single request across services. Together they make distributed systems debuggable."
+API Vocab,Schema + Validation,"A schema defines the expected structure and types of data. Validation checks incoming payloads against that schema. Failed validation should return a clear 400-level error with actionable details."
+API Vocab,Versioning Strategies,"APIs change over time. Versioning (URL path, header, or query parameter) lets old and new clients coexist. Breaking changes require a new version plus migration guidance."
+API Vocab,Least Privilege + Scope,"Least privilege means granting only the permissions needed. In OAuth/API keys this is often expressed as scopes — narrow tokens are safer than broad ones if leaked."
+API Vocab,Error Contract,"A consistent, documented way of returning errors (status code + structured body with code, message, and details). Good error contracts turn failures into something clients can handle programmatically."
+API Vocab,Circuit Breaker,"When a downstream service is failing, a circuit breaker temporarily stops sending it requests. This prevents cascading failures and gives the troubled service time to recover."
+API Vocab,Sandbox vs Production,"A sandbox is an isolated test environment that mimics production behavior without affecting real data or money. Developers integrate and test here before going live."
+API Vocab,Observability Trio,"Logs (what happened), metrics (how much / how fast), and traces (the path of a request). Together they let you understand system behavior instead of guessing."
+API Vocab,mTLS,"Mutual TLS means both client and server present certificates and verify each other. Stronger than one-way TLS + API key for high-trust system-to-system calls."
+API Vocab,Replay Protection,"Techniques (nonce, timestamp, idempotency key, signature) that prevent an attacker from capturing a valid request and sending it again later to repeat an action."
+API Vocab,200 OK,Indicates that a request was successful.
+API Vocab,400 Bad Request,Indicates that the request contains invalid information.
+API Vocab,401 Unauthorized,"HTTP status meaning authentication is missing or invalid; the 'who are you?' question is unanswered, despite the name."
+API Vocab,403 Forbidden,"HTTP status meaning the server understood the request but refuses it, for example no permission or a blocked IP; logging in again may not help."
+API Vocab,404 Not Found,Indicates that the requested resource cannot be found.
+API Vocab,429 Too Many Requests,"HTTP status meaning the caller exceeded a rate limit; slow down and retry later, ideally after the delay in the Retry-After header."
+API Vocab,500 Internal Server Error,HTTP status for an unexpected server-side failure.
+API Vocab,Access Token,"Proof of granted access to an API; whoever holds it can use it, so it must travel over TLS."
+API Vocab,ACH,"Automated Clearing House; a batch-based US payment network for electronic payments, not real-time."
+API Vocab,Alerting,Automatically notifying teams when defined system conditions or thresholds are reached.
+API Vocab,AML,Anti-Money Laundering; controls designed to detect and prevent money laundering.
+API Vocab,Anomaly Detection,Identifying unusual patterns in API activity that may indicate problems or threats.
+API Vocab,API,Application Programming Interface; allows two software systems to communicate.
+API Vocab,API Abuse,Using an API in unintended or unauthorized ways.
+API Vocab,API Architecture,The overall structure and design of an API and how it interacts with other systems.
+API Vocab,API Consumer,An application or organization that uses another organization's API.
+API Vocab,API Consumer Onboarding,The process of registering and preparing an organization to use an API.
+API Vocab,API Contract,"An agreement defining how systems communicate, including data formats and expected behavior."
+API Vocab,API Deployment,Making an API available in an environment where applications can access it.
+API Vocab,API Deprecation,"An API feature or version is discouraged and slated for removal, with support ending at sunset; pair with migration guidance."
+API Vocab,API Discovery,The process of finding and identifying available APIs for integration.
+API Vocab,API Documentation,Instructions explaining how developers can use an API.
+API Vocab,API Gateway,A central entry point that manages and routes API requests.
+API Vocab,API Governance,"Policies and standards that ensure APIs are designed, secured, and managed consistently."
+API Vocab,API Integration,Connecting two or more systems through APIs to exchange information or perform functions.
+API Vocab,API Key,"A key that mainly identifies the calling app or project; it is weak authentication, not proof of a user's identity."
+API Vocab,API Lifecycle,"The stages of an API, from design and development through deployment, maintenance, and retirement."
+API Vocab,API Monetization,Generating revenue by providing access to APIs.
+API Vocab,API Ownership,"Responsibility for maintaining, supporting, and managing an API."
+API Vocab,API Provider,The organization or system that makes an API available to other applications.
+API Vocab,API Registry,A centralized catalog of available APIs within an organization.
+API Vocab,API Secret,A confidential value used to authenticate or secure API communications.
+API Vocab,API Specification,"A technical description of how an API operates, including endpoints, data formats, and rules."
+API Vocab,API Subscription,An arrangement that grants an application or organization access to an API.
+API Vocab,API Testing,"Checking that an API functions correctly, securely, and reliably."
+API Vocab,Asynchronous Processing,Processing tasks without requiring the requester to wait for completion.
+API Vocab,Audit Trail,A record of activities and changes used for accountability and compliance.
+API Vocab,Authentication,Verifying the identity of a user or system.
+API Vocab,Authorization,Determining what an authenticated user or system can access.
+API Vocab,Availability,The ability of an API or system to respond successfully when needed.
+API Vocab,Backward Compatibility,The ability of a newer API version to continue supporting existing integrations.
+API Vocab,Base URL,The main URL shared by an API's endpoints.
+API Vocab,Bearer Token,"An access token sent in an authorization header; whoever holds it can use it, so it needs TLS."
+API Vocab,Beneficiary,The person or organization receiving a payment.
+API Vocab,Blue-Green Deployment,A deployment approach that maintains two environments to reduce downtime when releasing changes.
+API Vocab,Breaking Change,A change that causes existing applications or integrations to stop working correctly.
+API Vocab,Brute Force Attack,Repeatedly attempting credentials or authentication combinations to gain unauthorized access.
+API Vocab,Callback,A function or endpoint invoked after a particular operation or event.
+API Vocab,Canary Release,Gradually releasing a new version to a small group of users before wider deployment.
+API Vocab,Certificate,A digital document used to establish the identity of a system or organization.
+API Vocab,Change Management,Managing changes to systems and processes while minimizing disruption and risk.
+API Vocab,Circuit Breaker Pattern,A mechanism that temporarily stops requests to a failing service to prevent further problems.
+API Vocab,Clearing,Exchanging and validating payment instructions between institutions before settlement.
+API Vocab,Client,The application or system that sends requests to an API.
+API Vocab,Client-Server Architecture,A model in which clients request services and servers provide them.
+API Vocab,Configuration Management,Maintaining consistent settings and configurations across systems and environments.
+API Vocab,Containerization,Packaging an application and its dependencies so it can run consistently across environments.
+API Vocab,Continuous Delivery (CD),Software is always kept in a deployable state; release to production can still be manual. Continuous Deployment instead releases automatically.
+API Vocab,Continuous Deployment,Every passing change is released to production automatically; Continuous Delivery keeps the release step manual.
+API Vocab,Continuous Integration (CI),Automatically integrating and testing code changes as developers submit them.
+API Vocab,Correlation ID,"An ID grouping related requests, events, and logs across a business process; a trace ID instead follows one request's path."
+API Vocab,Correspondent Banking,"An arrangement where one bank provides services to another bank, often to facilitate international payments."
+API Vocab,Data Integrity,Maintaining the accuracy and consistency of information as it moves between systems.
+API Vocab,Data Mapping,Matching fields between two systems so information transfers correctly.
+API Vocab,Data Masking,Hiding sensitive information while retaining a usable representation of the data.
+API Vocab,Data Normalization,"In databases, structuring data to reduce redundancy using normal forms; standardizing formats is canonicalization."
+API Vocab,Data Residency,Requirements governing the geographic location where data is stored or processed.
+API Vocab,Data Synchronization,Keeping information consistent across multiple systems.
+API Vocab,Data Transformation,Converting information from one format or structure into another.
+API Vocab,Data Validation Error,An error caused by information that does not meet the receiving system's requirements.
+API Vocab,DDoS Attack,An attack that overwhelms a service with excessive traffic.
+API Vocab,Dead Letter Queue,A storage location for messages that cannot be successfully processed.
+API Vocab,DELETE,HTTP method used to remove a resource.
+API Vocab,Developer Portal,"A website where developers access API documentation, credentials, and testing resources."
+API Vocab,Developer Sandbox,A simulated environment where developers can experiment with an API without affecting production systems.
+API Vocab,Disaster Recovery,Plans and procedures for restoring systems after a major disruption.
+API Vocab,Distributed Tracing,Following a request as it travels through multiple services and systems.
+API Vocab,Distributed Transaction,A transaction spanning multiple participants whose defining property is atomicity: all commit or all roll back.
+API Vocab,DNS,Domain Name System; translates domain names into IP addresses.
+API Vocab,Duplicate Transaction,A transaction processed more than once when only one was intended.
+API Vocab,Encryption,Transforming data with a key so it can be reversed with the key; hashing is one-way and encoding is neither.
+API Vocab,Endpoint,One API operation: a URL plus an HTTP method. GET /users and POST /users are different operations at the same URL.
+API Vocab,Error Handling,"How an application detects, manages, and responds to errors."
+API Vocab,ETL,"Extract, Transform, Load; a process for moving and preparing data between systems."
+API Vocab,Event Notification,A message informing another system that something has happened.
+API Vocab,Event-Driven Architecture,An approach where systems respond to events occurring elsewhere.
+API Vocab,Eventual Consistency,Replicas converge to the same value over time if no new writes arrive.
+API Vocab,Exception,An unexpected event that interrupts normal application processing.
+API Vocab,Exponential Backoff,A retry strategy that progressively increases the waiting time between failed attempts.
+API Vocab,Failover,Switching to a backup system when the primary system becomes unavailable.
+API Vocab,Feature Flag,A mechanism that allows functionality to be enabled or disabled without deploying new code.
+API Vocab,FedNow,The Federal Reserve's instant payment service; credit-only transfers settle in near real time.
+API Vocab,Field Mapping,Defining which data field in one system corresponds to a field in another system.
+API Vocab,Firewall,A security system that filters network traffic based on defined rules.
+API Vocab,GET,HTTP method used to retrieve information.
+API Vocab,GraphQL,"A query language plus schema and runtime supporting queries, mutations, and subscriptions."
+API Vocab,gRPC,"A remote procedure call framework over HTTP/2, usually using Protocol Buffers contracts."
+API Vocab,Header,Additional information sent with an API request or response.
+API Vocab,HTTP,The protocol used for communication between web clients and servers.
+API Vocab,IBAN,International Bank Account Number; a standardized format for identifying bank accounts across borders.
+API Vocab,Idempotency,"A property, not a mechanism: repeating the same request has the same intended effect as doing it once."
+API Vocab,Idempotency-Key,"A unique key sent with a POST so a retried payment is recognized as the same payment, not a duplicate."
+API Vocab,Incident Management,"The process of identifying, responding to, and resolving service disruptions."
+API Vocab,Infrastructure as Code (IaC),Managing infrastructure through machine-readable configuration files rather than manual setup.
+API Vocab,Integration,Connecting different systems so they can exchange information or perform tasks.
+API Vocab,Integration Testing,Testing whether multiple connected systems work together correctly.
+API Vocab,Intermediary Bank,A bank that helps route an international payment between the sending and receiving banks.
+API Vocab,IP Address,A numerical address identifying a device or system on a network.
+API Vocab,IP Whitelisting,Restricting API access to approved IP addresses.
+API Vocab,ISO 20022,An international standard for financial messaging that uses structured data.
+API Vocab,ISO 20022 Message,A standardized financial message used to exchange structured payment and banking information.
+API Vocab,JSON,A common data format used to exchange information between systems.
+API Vocab,JWT,"JSON Web Token; a signed token whose payload is readable by anyone (encoded, not encrypted). The signature proves it was not tampered with; it does not hide the contents."
+API Vocab,Kubernetes,A platform for managing and orchestrating containerized applications.
+API Vocab,KYC,Know Your Customer; procedures used by financial institutions to verify customer identities.
+API Vocab,Latency,The time it takes for an API request to receive a response.
+API Vocab,Least Privilege,A security principle granting users and systems only the permissions they need.
+API Vocab,Load Balancer,Distributes incoming traffic across multiple servers to improve performance and availability.
+API Vocab,Load Testing,Testing how an API performs under expected levels of traffic.
+API Vocab,Logging,Recording API activity to support troubleshooting and auditing.
+API Vocab,Mean Time to Recovery (MTTR),The average time required to restore a service after an incident.
+API Vocab,Message Broker,Software that routes messages between different applications or services.
+API Vocab,Message Queue,A system that temporarily stores messages until another system processes them.
+API Vocab,Metrics,Numerical measurements used to monitor API performance and system health.
+API Vocab,Microservices,An architectural approach that breaks applications into smaller independent services.
+API Vocab,Middleware,Software that processes requests between the client and the application.
+API Vocab,Mock API,A simulated API used for development and testing before the real API is available.
+API Vocab,Monitoring,"Tracking API performance, availability, and errors."
+API Vocab,Mutual TLS (mTLS),A security method where both communicating systems verify each other's certificates.
+API Vocab,Network Latency,The delay involved in transferring data between networked systems.
+API Vocab,Nonce,A unique value used once to help prevent replay attacks.
+API Vocab,OAuth,A delegated authorization framework that lets an app act with limited permission without holding the user's password; by itself it is not an identity protocol.
+API Vocab,OAuth 2.0 Client Credentials Flow,A machine-to-machine OAuth grant where the application uses its own credentials to obtain an access token; no end user is involved.
+API Vocab,Observability,"The ability to understand a system's internal condition using logs, metrics, and traces."
+API Vocab,OpenAPI Specification,"A standard format for documenting API endpoints, requests, and responses."
+API Vocab,Pagination,Breaking large sets of results into smaller pages.
+API Vocab,PATCH,HTTP method used to partially update a resource.
+API Vocab,Path Parameter,A variable within a URL that identifies a specific resource.
+API Vocab,Payload,The actual data included in an API request or response.
+API Vocab,Payment Gateway,A service that securely transmits payment information between a merchant and payment processors or financial institutions.
+API Vocab,Payment Initiation,The process of instructing a financial institution to make a payment.
+API Vocab,Payment Orchestration,"Coordinating payment processes across multiple payment providers, systems, or networks."
+API Vocab,Payment Rail,The network or infrastructure used to move money between accounts or institutions.
+API Vocab,Payment Reference,Information attached to a payment to help identify or reconcile the transaction.
+API Vocab,Payment Status,"Information indicating whether a payment is pending, completed, rejected, or failed."
+API Vocab,PCI DSS,A security standard governing the protection of payment card information.
+API Vocab,Performance Testing,"Measuring an API's speed, responsiveness, and stability."
+API Vocab,PII,Personally Identifiable Information; data that can identify an individual.
+API Vocab,POST,HTTP method commonly used to submit or create information.
+API Vocab,Production,The live environment where actual users and transactions operate.
+API Vocab,PUT,HTTP method that replaces a resource at a known URI and can create it there; a request body is also common with PATCH.
+API Vocab,Query Parameter,Information added to a URL to filter or customize a request.
+API Vocab,Rate Limiting,A cap on how many requests a caller may make in a time window; exceeding the cap is usually answered with HTTP 429.
+API Vocab,Reconciliation,Comparing records between systems to identify discrepancies.
+API Vocab,Refresh Token,A credential used to obtain a new access token.
+API Vocab,Regression Testing,Testing existing functionality after changes to ensure nothing previously working has broken.
+API Vocab,Reliability,The ability of a system to perform consistently over time.
+API Vocab,Replay Attack,A security attack in which an intercepted request or message is sent again to gain unauthorized access or repeat an action.
+API Vocab,Request,A message sent to an API asking it to perform an action or provide data.
+API Vocab,Request Body,"The data sent within an API request, commonly with POST, PUT, or PATCH."
+API Vocab,Response,The information returned by an API after receiving a request.
+API Vocab,Response Body,The data returned by the server in response to an API request.
+API Vocab,REST,"An architectural style with constraints such as statelessness, a uniform interface, cacheability, and layering; not a synonym for HTTP/JSON APIs."
+API Vocab,RESTful API,An API that follows REST architectural principles.
+API Vocab,Retry,Attempting a failed API request again.
+API Vocab,Reverse Proxy,An intermediary that receives requests and forwards them to appropriate backend servers.
+API Vocab,Role-Based Access Control (RBAC),A security model that assigns permissions based on user or system roles.
+API Vocab,Rollback,Reverting a system or application to a previously working version.
+API Vocab,Root Cause Analysis,Investigating an incident to identify the underlying reason it occurred.
+API Vocab,RPC,Remote Procedure Call; allows one system to execute a function on another system.
+API Vocab,RTP,Real-Time Payments; The Clearing House network that settles transactions in near real time.
+API Vocab,Sanctions Screening,Checking individuals or organizations against sanctions lists before processing certain financial transactions.
+API Vocab,Sandbox,A testing environment that simulates a production system.
+API Vocab,Schema,A defined structure describing the expected format of data.
+API Vocab,Scope,What a token is allowed to do; not the same as a person's role or permissions.
+API Vocab,Secrets Management,"Securely storing and controlling access to passwords, API keys, and other confidential credentials."
+API Vocab,SEPA,Single Euro Payments Area; a framework for making euro payments across participating countries.
+API Vocab,Server,The system that receives API requests and sends responses.
+API Vocab,Service Mesh,"Infrastructure that manages communication between services, including security and monitoring."
+API Vocab,Service-Level Indicator (SLI),"A measurement used to evaluate service performance, such as response time or availability."
+API Vocab,Service-Level Objective (SLO),A measurable internal target for service performance or availability.
+API Vocab,Settlement,The final discharge of a payment obligation; funds have actually moved between parties.
+API Vocab,SLA,Service Level Agreement; a formal commitment defining expected service performance.
+API Vocab,SOAP,A protocol whose messages are XML by design.
+API Vocab,Status Code,A numerical code indicating the result of an API request.
+API Vocab,Stress Testing,Testing how an API behaves under unusually high traffic or extreme conditions.
+API Vocab,Swagger,"A collection of tools for designing, documenting, and testing APIs."
+API Vocab,SWIFT,A network carrying standardized payment messages between banks; SWIFT itself does not move or settle funds.
+API Vocab,SWIFT BIC,A Business Identifier Code used to identify financial institutions and certain business entities in financial messaging.
+API Vocab,Synchronous Processing,"The caller waits, blocking, for the response before proceeding."
+API Vocab,Test Environment,A controlled environment used to test integrations without affecting live operations.
+API Vocab,Throttling,The broader practice of controlling or slowing request traffic to protect a system from overload.
+API Vocab,Throughput,The amount of API traffic or number of transactions a system processes within a given period.
+API Vocab,Timeout,"The client stopped waiting for a response; the server may still finish the work, so retries need idempotency and status checks."
+API Vocab,TLS,"Transport Layer Security: encryption plus server authentication through certificates, and integrity protection."
+API Vocab,Token Expiration,The point at which an authentication token is no longer valid.
+API Vocab,Trace ID,An ID following one request's path through systems; a correlation ID instead groups related requests across a process.
+API Vocab,Transaction Monitoring,"Monitoring financial transactions to identify suspicious activity, errors, or unusual patterns."
+API Vocab,Transaction Reference,A unique identifier used to track a financial transaction.
+API Vocab,Two-Phase Commit,A protocol that coordinates transactions across multiple systems using preparation and confirmation stages.
+API Vocab,UAT,User Acceptance Testing; confirming that a solution meets business requirements.
+API Vocab,Uptime,The percentage of time a service is available and operational.
+API Vocab,Validation,Checking whether incoming data meets required rules and formats.
+API Vocab,Versioning,Managing different versions of an API to maintain compatibility.
+API Vocab,Webhook,An HTTP POST sent to a URL the consumer registered when an event happens; not just any notification.
+API Vocab,Webhook Signature,An HMAC signature over the webhook payload proving authenticity and that the payload was not altered; timestamps and nonces guard against replay.
+API Vocab,XML,A structured data format often used in enterprise integrations.
+Core Term,API,"Application Programming Interface — a defined way for one software system to request services or data from another."
+Core Term,Endpoint,"A specific URL + HTTP method combination that performs one operation (e.g., POST /validate)."
+Core Term,HTTP,"The standard protocol used for communication between clients and servers on the web."
+Core Term,Request,"The message a client sends to an API asking it to do something or return data."
+Core Term,Response,"The message the server sends back after processing a request."
+Core Term,Method (HTTP Verb),"The action type of a request: GET (read), POST (create), PUT (replace), PATCH (partial update), DELETE (remove)."
+Core Term,Status Code,"A three-digit number indicating the result of a request (200 = success, 400 = client error, 500 = server error, etc.)."
+Core Term,Header,"Key-value metadata sent with a request or response (e.g., Authorization, Content-Type)."
+Core Term,Request Body,"The data payload sent with methods like POST, PUT, or PATCH."
+Core Term,Response Body,"The data returned by the server in the response."
+Core Term,JSON,"A lightweight, readable data format commonly used in modern APIs."
+Core Term,XML,"A structured markup format still widely used in enterprise and financial messaging APIs."
+Core Term,Base URL,"The common root address shared by all endpoints of an API."
+Core Term,Path Parameter,"A variable part of the URL path that identifies a specific resource."
+Core Term,Query Parameter,"Filters or options added to the URL after a ? (e.g., ?page=2&limit=50)."
+Core Term,Authentication,"Verifying the identity of the caller (who are you?)."
+Core Term,Authorization,"Determining what the authenticated caller is allowed to do."
+Core Term,API Key,"A simple secret value used to identify and authenticate an application."
+Core Term,Bearer Token,"An access token sent in the Authorization header; possession grants access."
+Core Term,OAuth 2.0,"A framework for delegated authorization that issues limited-access tokens."
+Core Term,TLS,"Transport Layer Security — encrypts data in transit and authenticates the server."
+Core Term,Rate Limiting,"Restricting how many requests a client can make in a given time window."
+Core Term,Idempotency,"Making the same request multiple times produces the same result as making it once."
+Core Term,Idempotency-Key,"A unique client-generated value that lets the server detect and safely handle retries."
+Core Term,Webhook,"An HTTP callback the server sends to a client-registered URL when an event occurs."
+Core Term,Pagination,"Breaking large result sets into smaller pages so responses stay manageable."
+Core Term,Versioning,"Managing changes to an API so older clients can keep working."
+Core Term,Schema,"A formal description of the structure and rules for request or response data."
+Core Term,Validation,"Checking that incoming data meets the expected format and business rules."
+Core Term,Error Handling,"How the API reports problems in a consistent, useful way."
+Core Term,Timeout,"When a client stops waiting for a response; the server may still complete the work."
+Core Term,Retry,"Sending a failed request again, usually with backoff."
+Core Term,Exponential Backoff,"Increasing the wait time between retries to avoid overwhelming the server."
+Core Term,API Gateway,"A central entry point that routes requests and often handles auth, rate limits, and logging."
+Core Term,REST,"An architectural style emphasizing resources, standard methods, statelessness, and a uniform interface."
+Core Term,Stateless,"Each request contains all information the server needs; the server does not keep client session state."
+Core Term,Payload,"The actual business data carried in a request or response body."
+Core Term,Content-Type,"Header that tells the receiver the format of the body (e.g., application/json)."
+Core Term,CORS,"Cross-Origin Resource Sharing — browser rules that control which domains can call an API."
+Core Term,Sandbox,"A non-production environment used for safe testing and integration."
+Core Term,Documentation,"Human-readable explanation of how to use the API (endpoints, parameters, examples)."
+Core Term,OpenAPI / Swagger,"A standard machine-readable format for describing REST APIs."
+Core Term,SDK,"Software Development Kit — pre-built code libraries that make calling an API easier."
+Core Term,Throttling,"Controlling or slowing traffic to protect the system from overload."
+Core Term,Latency,"The time delay between sending a request and receiving the response."
+Core Term,Throughput,"How many requests or transactions the API can handle in a period of time."
+Core Term,Logging,"Recording request and system events for debugging and auditing."
+Core Term,Monitoring,"Continuously watching performance, errors, and availability."
+Core Term,SLA,"Service Level Agreement — a formal commitment about uptime or performance."
+Core Term,Breaking Change,"A change that causes existing client integrations to stop working correctly."
