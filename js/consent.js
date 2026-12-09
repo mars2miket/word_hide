@@ -37,6 +37,15 @@
     if (!modal) return;
     modal.classList.add('visible');
     modal.setAttribute('aria-hidden', 'false');
+    const policyBox = document.getElementById('privacy-consent-policy');
+    const policySource = document.getElementById('privacy-workspace');
+    if (policyBox && policySource && !policyBox.dataset.filled) {
+      policyBox.dataset.filled = '1';
+      const clone = policySource.cloneNode(true);
+      clone.querySelector('#privacy-back-btn')?.remove();
+      clone.removeAttribute('id');
+      policyBox.replaceChildren(...clone.childNodes);
+    }
     const agreeBtn = document.getElementById('privacy-consent-agree');
     const laterBtn = document.getElementById('privacy-consent-later');
     const cleanup = () => {
@@ -64,24 +73,6 @@
     agreeBtn?.addEventListener('click', onAgreeClick);
     laterBtn?.addEventListener('click', onLaterClick);
 
-    const readLink = document.getElementById('privacy-consent-read');
-    const onReadClick = (e) => {
-      e.preventDefault();
-      modal.classList.remove('visible');
-      modal.setAttribute('aria-hidden', 'true');
-      if (typeof window.setState === 'function') window.setState({ viewMode: 'privacy' });
-      const backBtn = document.getElementById('privacy-back-btn');
-      if (backBtn && !backBtn.dataset.consentReturn) {
-        backBtn.dataset.consentReturn = '1';
-        backBtn.addEventListener('click', () => {
-          setTimeout(() => {
-            modal.classList.add('visible');
-            modal.setAttribute('aria-hidden', 'false');
-          }, 50);
-        });
-      }
-    };
-    readLink?.addEventListener('click', onReadClick);
   }
 
   // Returns true when cloud sync / AI may proceed for this user.
@@ -112,26 +103,6 @@
 
 
 
-  // Pre-warm: render the privacy view once during idle time so the first
-  // click on the policy link is instant instead of paying first-layout cost.
-  function prewarmPrivacyView() {
-    const el = document.getElementById('privacy-workspace');
-    if (!el) return;
-    const prev = { display: el.style.display, visibility: el.style.visibility, position: el.style.position };
-    el.style.display = 'block';
-    el.style.visibility = 'hidden';
-    el.style.position = 'absolute';
-    void el.offsetHeight; // force layout now
-    el.style.display = prev.display;
-    el.style.visibility = prev.visibility;
-    el.style.position = prev.position;
-  }
-  if (typeof window.requestIdleCallback === 'function') {
-    window.requestIdleCallback(prewarmPrivacyView, { timeout: 3000 });
-  } else {
-    setTimeout(prewarmPrivacyView, 1500);
-  }
-
-  window.ensurePrivacyConsent = ensurePrivacyConsent;
+window.ensurePrivacyConsent = ensurePrivacyConsent;
   window.PRIVACY_POLICY_VERSION = POLICY_VERSION;
 })();
