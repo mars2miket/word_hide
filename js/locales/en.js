@@ -62,6 +62,10 @@ window.__LOCALES__.en = {
   placeholderMobile: "Mobile No",
   privacyAgree: "I agree to the ",
   privacyPolicyLink: "Privacy Policy",
+  privacyConsentTitle: "Privacy Policy",
+  privacyConsentBody: "Cloud sync and AI feedback need your acceptance of the current Privacy Policy (Version 2026-12). Your decks, notes, and test results stay on this device until you agree.",
+  privacyConsentAgree: "I Agree",
+  privacyConsentLater: "Not Now",
 
   // Privacy Workspace
   privacyLastUpdated: "Last updated: December 2026 · Version 2026-12",
