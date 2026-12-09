@@ -1,5 +1,5 @@
 // Bump CACHE when you want to force-refresh all cached files.
-var CACHE = 'vault-recall-v1.1.9';
+var CACHE = 'vault-recall-v1.2.0';
 var FILES = [
   './', 'index.html', 'manifest.json',
   'styles/components.css', 'styles/layout.css', 'styles/qbank.css',
@@ -57,14 +57,15 @@ self.addEventListener('fetch', function (e) {
     return;
   }
 
+  // Cache only: files refresh when CACHE version bumps, not on every load.
   e.respondWith(caches.match(e.request).then(function (hit) {
-    var net = fetch(e.request).then(function (res) {
+    if (hit) return hit;
+    return fetch(e.request).then(function (res) {
       if (res && res.ok) {
         var copy = res.clone();
         caches.open(CACHE).then(function (c) { c.put(e.request, copy); });
       }
       return res;
-    }).catch(function () { return hit; });
-    return hit || net;
+    });
   }));
 });
