@@ -5,7 +5,18 @@
 
 (function () {
   const POLICY_VERSION = '2026-12';
+  const SNOOZE_KEY = 'vault-recall:consent-snooze';
+  const isSnoozed = (userId) => {
+    try { return sessionStorage.getItem(SNOOZE_KEY) === userId; } catch (e) { return false; }
+  };
+  const setSnooze = (userId) => {
+    try { sessionStorage.setItem(SNOOZE_KEY, userId); } catch (e) {}
+  };
+  const clearSnooze = () => {
+    try { sessionStorage.removeItem(SNOOZE_KEY); } catch (e) {}
+  };
   let cachedUserId = null;
+  let pendingUserId = null;
   let cachedOk = false;
 
   async function fetchConsentRow(supabase, userId) {
@@ -66,6 +77,7 @@
       }
     };
     const onLaterClick = () => {
+      if (pendingUserId) setSnooze(pendingUserId);
       modal.classList.remove('visible');
       modal.setAttribute('aria-hidden', 'true');
       cleanup();
@@ -79,6 +91,7 @@
   // supabase: the app's Supabase client. user: signed-in user or null (guest).
   async function ensurePrivacyConsent(supabase, user) {
     if (!user) return true; // guest: local-only, exempt
+    pendingUserId = user.id;
     if (cachedUserId === user.id && cachedOk) return true;
     try {
       const row = await fetchConsentRow(supabase, user.id);
@@ -87,8 +100,10 @@
         cachedOk = true;
         return true;
       }
-      // Missing or stale consent: prompt, block until recorded.
+      // Missing or stale consent: prompt unless snoozed this session.
+      if (isSnoozed(user.id)) return false;
       showConsentModal(async () => {
+        clearSnooze();
         await recordConsent(supabase, user.id);
         cachedUserId = user.id;
         cachedOk = true;
