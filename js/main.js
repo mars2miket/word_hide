@@ -3,7 +3,7 @@
 
   var SESSION_KEY = 'vault-recall:supabase-auth'; // matches storageKey in supabase-client.js
   var LOADING_CLASS = 'cloud-loading';
-  var LOADING_FAILSAFE_MS = 20000;
+  var LOADING_FAILSAFE_MS = 5000;
 
   // ─── Cloud loading state ────────────────────────────────────────────────
   // If a saved session exists, hold the UI until cloud data is applied so
@@ -18,10 +18,9 @@
   };
 
   function startCloudLoading() {
-    if (!hasSavedSession()) return;
-    document.documentElement.classList.add(LOADING_CLASS);
-    window.addEventListener('cloud-hydrated', window.__endCloudLoading__);
-    setTimeout(window.__endCloudLoading__, LOADING_FAILSAFE_MS); // never stay stuck
+    // Instant-first pattern: render local data immediately; cloud sync
+    // re-renders the UI when fresh data arrives. No loading hold.
+    window.__endCloudLoading__();
   }
 
   function boot() {
