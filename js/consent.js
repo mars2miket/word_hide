@@ -63,6 +63,25 @@
     };
     agreeBtn?.addEventListener('click', onAgreeClick);
     laterBtn?.addEventListener('click', onLaterClick);
+
+    const readLink = document.getElementById('privacy-consent-read');
+    const onReadClick = (e) => {
+      e.preventDefault();
+      modal.classList.remove('visible');
+      modal.setAttribute('aria-hidden', 'true');
+      if (typeof window.setState === 'function') window.setState({ viewMode: 'privacy' });
+      const backBtn = document.getElementById('privacy-back-btn');
+      if (backBtn && !backBtn.dataset.consentReturn) {
+        backBtn.dataset.consentReturn = '1';
+        backBtn.addEventListener('click', () => {
+          setTimeout(() => {
+            modal.classList.add('visible');
+            modal.setAttribute('aria-hidden', 'false');
+          }, 50);
+        });
+      }
+    };
+    readLink?.addEventListener('click', onReadClick);
   }
 
   // Returns true when cloud sync / AI may proceed for this user.
