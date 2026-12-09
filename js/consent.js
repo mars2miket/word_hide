@@ -110,6 +110,28 @@
     }
   }
 
+
+
+  // Pre-warm: render the privacy view once during idle time so the first
+  // click on the policy link is instant instead of paying first-layout cost.
+  function prewarmPrivacyView() {
+    const el = document.getElementById('privacy-workspace');
+    if (!el) return;
+    const prev = { display: el.style.display, visibility: el.style.visibility, position: el.style.position };
+    el.style.display = 'block';
+    el.style.visibility = 'hidden';
+    el.style.position = 'absolute';
+    void el.offsetHeight; // force layout now
+    el.style.display = prev.display;
+    el.style.visibility = prev.visibility;
+    el.style.position = prev.position;
+  }
+  if (typeof window.requestIdleCallback === 'function') {
+    window.requestIdleCallback(prewarmPrivacyView, { timeout: 3000 });
+  } else {
+    setTimeout(prewarmPrivacyView, 1500);
+  }
+
   window.ensurePrivacyConsent = ensurePrivacyConsent;
   window.PRIVACY_POLICY_VERSION = POLICY_VERSION;
 })();
