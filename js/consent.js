@@ -35,7 +35,8 @@
   function showConsentModal(onAgree) {
     const modal = document.getElementById('privacy-consent-modal');
     if (!modal) return;
-    modal.hidden = false;
+    modal.classList.add('visible');
+    modal.setAttribute('aria-hidden', 'false');
     const agreeBtn = document.getElementById('privacy-consent-agree');
     const laterBtn = document.getElementById('privacy-consent-later');
     const cleanup = () => {
@@ -46,7 +47,8 @@
       agreeBtn.disabled = true;
       try {
         await onAgree();
-        modal.hidden = true;
+        modal.classList.remove('visible');
+        modal.setAttribute('aria-hidden', 'true');
       } catch (err) {
         console.error('Consent could not be recorded:', err);
         agreeBtn.disabled = false;
@@ -55,7 +57,8 @@
       }
     };
     const onLaterClick = () => {
-      modal.hidden = true;
+      modal.classList.remove('visible');
+      modal.setAttribute('aria-hidden', 'true');
       cleanup();
     };
     agreeBtn?.addEventListener('click', onAgreeClick);
