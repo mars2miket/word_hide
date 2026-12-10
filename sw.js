@@ -1,5 +1,5 @@
 // Bump CACHE when you want to force-refresh all cached files.
-var CACHE = 'vault-recall-v1.2.1';
+var CACHE = 'vault-recall-v1.2.4';
 var FILES = [
   './', 'index.html', 'manifest.json',
   'styles/components.css', 'styles/layout.css', 'styles/qbank.css',
@@ -19,7 +19,8 @@ var FILES = [
   'banks/AI.csv', 'banks/Business_Disciplines.csv', 'banks/Electric_Utility.csv',
   'banks/Cybersecurity.csv', 'banks/Prosci.csv', 'banks/PMP_2021.csv',
 
-  'icons/icon-192.png', 'icons/icon-512.png'
+  'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png',
+  'icons/apple-touch-icon.png', 'icons/favicon-32.png', 'icons/favicon-16.png'
 ];
 
 self.addEventListener('install', function (e) {
