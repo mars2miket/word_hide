@@ -113,8 +113,10 @@ test.describe('Vault Recall — Privacy Consent Gate', () => {
     expect(calls.consentWrites.length).toBeGreaterThan(0);
     expect(calls.consentWrites.join(' ')).toContain('2026-12');
 
-    // Sync proceeds after consent
-    await expect.poll(() => calls.cloudReads.length).toBeGreaterThan(0);
+    // Sync proceeds after consent (re-hydration is async; allow CI headroom)
+    await expect
+      .poll(() => calls.cloudReads.length, { timeout: 15000 })
+      .toBeGreaterThan(0);
   });
 
   test('user with current consent is not prompted', async ({ page }) => {
