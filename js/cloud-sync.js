@@ -155,9 +155,14 @@
   // callers await the in-flight hydration if one is already running.
   async function hydrateFromCloud(user) {
     if (!client || !user) return Promise.resolve();
+    // Record the user before the consent check: if they agree while this
+    // check is still in flight, the consent-granted listener needs
+    // currentUser set to re-run hydration.
+    currentUser = user;
     if (!(await gateConsent(user))) {
       currentUser = user;
       updateStorageBadges();
+      window.dispatchEvent(new Event('cloud-hydrated'));
       return Promise.resolve();
     }
     if (hydrationPromise && hydrationUserId === user.id) {
