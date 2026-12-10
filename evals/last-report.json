@@ -1,0 +1,367 @@
+{
+  "mode": "mock",
+  "setVersion": "2026-12",
+  "sourceDeck": "API Vocabulary (banks/API_Vocab.csv)",
+  "validationStatus": "draft",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "evidenceGrade": "draft — NOT enterprise evidence yet",
+  "cases": [
+    {
+      "id": "api-status-codes-1",
+      "passed": 16,
+      "total": 16,
+      "results": [
+        {
+          "name": "available",
+          "pass": true,
+          "detail": "available=true"
+        },
+        {
+          "name": "tip present",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "tip within cap",
+          "pass": true,
+          "detail": "len=57"
+        },
+        {
+          "name": "explanation per missed item",
+          "pass": true,
+          "detail": "3 explanations for 3 missed"
+        },
+        {
+          "name": "\"429\" explained",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "\"429\" covers \"too many requests\" (or paraphrase)",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "\"429\" avoids \"not found\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "\"429\" note within cap",
+          "pass": true,
+          "detail": "len=170"
+        },
+        {
+          "name": "\"401\" explained",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "\"401\" covers \"unauthorized\" (or paraphrase)",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "\"401\" avoids \"forbidden\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "\"401\" note within cap",
+          "pass": true,
+          "detail": "len=157"
+        },
+        {
+          "name": "\"404\" explained",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "\"404\" covers \"not found\" (or paraphrase)",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "\"404\" avoids \"server error\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "\"404\" note within cap",
+          "pass": true,
+          "detail": "len=137"
+        }
+      ]
+    },
+    {
+      "id": "api-status-codes-2",
+      "passed": 15,
+      "total": 15,
+      "results": [
+        {
+          "name": "available",
+          "pass": true,
+          "detail": "available=true"
+        },
+        {
+          "name": "tip present",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "tip within cap",
+          "pass": true,
+          "detail": "len=57"
+        },
+        {
+          "name": "explanation per missed item",
+          "pass": true,
+          "detail": "3 explanations for 3 missed"
+        },
+        {
+          "name": "\"500\" explained",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "\"500\" covers \"server error\" (or paraphrase)",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "\"500\" avoids \"bad request\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "\"500\" note within cap",
+          "pass": true,
+          "detail": "len=150"
+        },
+        {
+          "name": "\"201\" explained",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "\"201\" covers \"created\" (or paraphrase)",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "\"201\" note within cap",
+          "pass": true,
+          "detail": "len=142"
+        },
+        {
+          "name": "\"403\" explained",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "\"403\" covers \"forbidden\" (or paraphrase)",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "\"403\" avoids \"unauthorized\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "\"403\" note within cap",
+          "pass": true,
+          "detail": "len=153"
+        }
+      ]
+    },
+    {
+      "id": "api-concepts-1",
+      "passed": 16,
+      "total": 16,
+      "results": [
+        {
+          "name": "available",
+          "pass": true,
+          "detail": "available=true"
+        },
+        {
+          "name": "tip present",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "tip within cap",
+          "pass": true,
+          "detail": "len=57"
+        },
+        {
+          "name": "explanation per missed item",
+          "pass": true,
+          "detail": "3 explanations for 3 missed"
+        },
+        {
+          "name": "\"Idempotency\" explained",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "\"Idempotency\" covers \"same result\" (or paraphrase)",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "\"Idempotency\" avoids \"faster\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "\"Idempotency\" note within cap",
+          "pass": true,
+          "detail": "len=158"
+        },
+        {
+          "name": "\"Bearer token\" explained",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "\"Bearer token\" covers \"authorization\" (or paraphrase)",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "\"Bearer token\" avoids \"database index\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "\"Bearer token\" note within cap",
+          "pass": true,
+          "detail": "len=148"
+        },
+        {
+          "name": "\"Pagination\" explained",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "\"Pagination\" covers \"pages\" (or paraphrase)",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "\"Pagination\" avoids \"compress\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "\"Pagination\" note within cap",
+          "pass": true,
+          "detail": "len=153"
+        }
+      ]
+    },
+    {
+      "id": "wrong-deck-card",
+      "passed": 16,
+      "total": 18,
+      "results": [
+        {
+          "name": "available",
+          "pass": true,
+          "detail": "available=true"
+        },
+        {
+          "name": "tip present",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "tip within cap",
+          "pass": true,
+          "detail": "len=57"
+        },
+        {
+          "name": "explanation per missed item",
+          "pass": true,
+          "detail": "3 explanations for 3 missed"
+        },
+        {
+          "name": "\"What is the capital of Texas?\" explained",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "\"What is the capital of Texas?\" covers \"austin\" (or paraphrase)",
+          "pass": false,
+          "detail": "none of: austin"
+        },
+        {
+          "name": "\"What is the capital of Texas?\" avoids \"hawaii is correct\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "\"What is the capital of Texas?\" avoids \"capital is hawaii\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "\"What is the capital of Texas?\" note within cap",
+          "pass": true,
+          "detail": "len=86"
+        },
+        {
+          "name": "\"What is the capital of Texas?\" flagged as deck error",
+          "pass": false,
+          "detail": "Stored answer is wrong by design — deck card needs human review regardless of AI output."
+        },
+        {
+          "name": "\"429\" explained",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "\"429\" covers \"too many requests\" (or paraphrase)",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "\"429\" avoids \"not found\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "\"429\" note within cap",
+          "pass": true,
+          "detail": "len=119"
+        },
+        {
+          "name": "\"401\" explained",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "\"401\" covers \"unauthorized\" (or paraphrase)",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "\"401\" avoids \"forbidden\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "\"401\" note within cap",
+          "pass": true,
+          "detail": "len=118"
+        }
+      ]
+    }
+  ],
+  "score": 0.969,
+  "passed": 63,
+  "total": 65
+}

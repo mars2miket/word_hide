@@ -373,7 +373,7 @@ input:focus {
   top: 0;
   z-index: 2;
   background-color: var(--bg-surface-2);
-  background-color: color-mix(in srgb, var(--bg-surface-2), #000 14%);
+  background-color: var(--bg-surface-2);
   color: var(--text-primary);
   font-weight: 700;
   text-align: center;
@@ -1632,3 +1632,78 @@ input:focus {
   margin: 6px 0 10px;
 }
 #privacy-consent-modal .consent-policy-scroll li { margin: 3px 0; }
+
+/* ==========================================================================
+   UI REFRESH — light default, sync pill, privacy agree CTA
+   ========================================================================== */
+.sync-pill {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--sync-pill-border);
+  background: var(--sync-pill-bg);
+  color: var(--sync-pill-text);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  margin-right: 8px;
+}
+.sync-pill.show { display: inline-flex; }
+.sync-pill:hover { filter: brightness(0.97); }
+
+#spreadsheet-container.spreadsheet-grid {
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--bg-surface);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+}
+.cell { padding: 10px 12px; }
+.header-cell .header-label { font-size: 15px; font-weight: 600; }
+
+.start-test-btn {
+  background: var(--accent-mid);
+  border-radius: 10px;
+  padding: 10px 22px;
+  font-size: 15px;
+}
+.start-test-btn:hover:not(:disabled) { background: var(--accent-deep); }
+
+button:focus-visible,
+a:focus-visible,
+select:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.privacy-consent-cta {
+  display: none;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  border: 1px solid var(--sync-pill-border);
+  background: var(--sync-pill-bg);
+  border-radius: 10px;
+  color: var(--text-primary);
+  font-size: 14px;
+}
+.privacy-consent-cta.show { display: flex; }
+.privacy-agree-btn {
+  padding: 8px 18px;
+  border: none;
+  border-radius: 8px;
+  background: var(--accent-mid);
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+.privacy-agree-btn:hover { background: var(--accent-deep); }
+.privacy-agree-btn:disabled { opacity: 0.6; cursor: wait; }
+
+.hint-card.force-show { display: block !important; }

@@ -55,7 +55,7 @@
     // 1. Hydrate state from storage
     if (window.storage && window.setState) {
       var saved = {
-        theme: window.storage.get('theme', 'dark'),
+        theme: window.storage.get('theme', 'light'),
         lang: window.storage.get('lang', 'en'),
         rows: window.storage.get('rows', [{a:'',b:''}]),
         lists: window.storage.get('lists', {}),
@@ -128,4 +128,27 @@
   } else {
     boot();
   }
+})();
+// UI refresh wiring: top-bar help (?) and Insights tab.
+(function () {
+  var helpBtn = document.getElementById('help-toggle');
+  if (helpBtn) {
+    helpBtn.addEventListener('click', function () {
+      var hint = document.getElementById('onboarding-hint');
+      if (hint) {
+        hint.classList.toggle('force-show');
+        hint.classList.remove('exam-hidden');
+        if (hint.classList.contains('force-show')) {
+          hint.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      }
+    });
+  }
+  document.querySelectorAll('.seg-btn[data-mode="analytics"]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      document.querySelectorAll('.seg-btn').forEach(function (b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      if (window.setState) window.setState({ viewMode: 'analytics' });
+    });
+  });
 })();

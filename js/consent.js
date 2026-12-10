@@ -18,6 +18,43 @@
   let cachedUserId = null;
   let pendingUserId = null;
   let cachedOk = false;
+  let pendingClient = null;
+  let pendingUser = null;
+
+  // Sync pill + privacy-page agree CTA: visible while consent is pending.
+  function setConsentPendingUI(pending) {
+    document.getElementById('sync-pill')?.classList.toggle('show', pending);
+    document.getElementById('privacy-consent-cta')?.classList.toggle('show', pending);
+  }
+
+  async function agreeAndSync() {
+    if (!pendingClient || !pendingUser) return;
+    clearSnooze();
+    await recordConsent(pendingClient, pendingUser.id);
+    cachedUserId = pendingUser.id;
+    cachedOk = true;
+    setConsentPendingUI(false);
+    window.dispatchEvent(new CustomEvent('privacy-consent-granted'));
+  }
+
+  function wireConsentUI() {
+    document.getElementById('sync-pill')?.addEventListener('click', () => {
+      if (!pendingUser) return;
+      clearSnooze();
+      showConsentModal(agreeAndSync);
+    });
+    document.getElementById('privacy-page-agree')?.addEventListener('click', async (e) => {
+      const btn = e.currentTarget;
+      btn.disabled = true;
+      try { await agreeAndSync(); }
+      catch (err) { console.error('Consent could not be recorded:', err); btn.disabled = false; }
+    });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', wireConsentUI);
+  } else {
+    wireConsentUI();
+  }
 
   async function fetchConsentRow(supabase, userId) {
     const { data, error } = await supabase
@@ -90,28 +127,27 @@
   // Returns true when cloud sync / AI may proceed for this user.
   // supabase: the app's Supabase client. user: signed-in user or null (guest).
   async function ensurePrivacyConsent(supabase, user) {
-    if (!user) return true; // guest: local-only, exempt
+    if (!user) { setConsentPendingUI(false); return true; } // guest: local-only, exempt
     pendingUserId = user.id;
-    if (cachedUserId === user.id && cachedOk) return true;
+    pendingClient = supabase;
+    pendingUser = user;
+    if (cachedUserId === user.id && cachedOk) { setConsentPendingUI(false); return true; }
     try {
       const row = await fetchConsentRow(supabase, user.id);
       if (row && row.policy_version === POLICY_VERSION) {
         cachedUserId = user.id;
         cachedOk = true;
+        setConsentPendingUI(false);
         return true;
       }
-      // Missing or stale consent: prompt unless snoozed this session.
+      // Missing or stale consent: show pill/CTA; prompt unless snoozed.
+      setConsentPendingUI(true);
       if (isSnoozed(user.id)) return false;
-      showConsentModal(async () => {
-        clearSnooze();
-        await recordConsent(supabase, user.id);
-        cachedUserId = user.id;
-        cachedOk = true;
-        window.dispatchEvent(new CustomEvent('privacy-consent-granted'));
-      });
+      showConsentModal(agreeAndSync);
       return false;
     } catch (err) {
       console.error('Consent check failed; cloud features blocked:', err);
+      setConsentPendingUI(true);
       return false; // fail-closed
     }
   }
